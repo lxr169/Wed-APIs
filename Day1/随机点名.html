@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            display: inline-block;
+            width: 200px;
+            height: 30px;
+            border: 1px solid pink;
+            text-align: center;
+            vertical-align: middle;
+
+        }
+    </style>
+</head>
+
+<body>
+    随机点名:<div></div>
+    <script>
+        let arr = ['赵云', '黄忠', '关羽', '张飞', '马超', '刘备', '曹操']
+        function gerReom(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min
+        }
+        let sum = gerReom(0, arr.length - 1)
+        let div = document.querySelector('div')
+        div.innerHTML = arr[sum]
+    </script>
+</body>
+
+</html>

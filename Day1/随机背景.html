@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url(./images/desktop_1.jpg)
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        function gerReom(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min
+        }
+        let sum = gerReom(1, 10)
+        let backImg = document.querySelector('body')
+        backImg.style.backgroundImage = `url(./images/desktop_${sum}.jpg)`
+    </script>
+</body>
+
+</html>

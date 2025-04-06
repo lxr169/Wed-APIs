@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        li {
+            list-style: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div>第一个盒子</div>
+    <div>第二个盒子</div>
+    <div class="box">第三个盒子</div>
+
+    <ul>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+    </ul>
+    <script>
+        let div = document.querySelector('div')
+        let box = document.querySelector('.box')
+        console.log(div)
+        console.log(box)
+        let li = document.querySelector('ul li:last-child')
+        console.log(li)
+        let lis = document.querySelectorAll('ul li')
+        for (let i = 0; i < lis.length; i++) {
+            console.log(lis[i])
+        }
+
+    </script>
+</body>
+
+</html>
