@@ -78,12 +78,31 @@
     //获取元素
     let all = document.querySelector('#checkAll')
     let cks = document.querySelectorAll('.ck')
+    let All = document.querySelector('.all')
     all.addEventListener('click', function () {
       for (let i = 0; i < cks.length; i++) {
         cks[i].checked = all.checked
       }
-
+      if (all.checked) {
+        All.innerHTML = '取消'
+      } else {
+        All.innerHTML = '全选'
+      }
     })
+    // 小按钮绑定事件
+    for (let i = 0; i < cks.length; i++) {
+      cks[i].addEventListener('click', function () {
+        for (let k = 0; k < cks.length; k++) {
+          if (cks[k].checked === false) {
+            all.checked = false
+            All.innerHTML = '全选'
+            return
+          }
+        }
+        all.checked = true
+        All.innerHTML = '取消'
+      })
+    }
   </script>
 </body>
 
