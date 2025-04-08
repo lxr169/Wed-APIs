@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* flex-direction: column; */
+        }
+
+        button {
+            width: 50px;
+            height: 50px;
+        }
+
+        .pink {
+            background-color: pink;
+        }
+    </style>
+</head>
+
+<body>
+    <button class="pink">1</button>
+    <button>2</button>
+    <button>3</button>
+    <button>4</button>
+    <button>5</button>
+    <script>
+        // 获取元素
+        let buts = document.querySelectorAll('button')
+        // 使用循环给按钮添加点击事假
+        for (let i = 0; i < buts.length; i++) {
+            buts[i].addEventListener('click', function () {
+                // // 事假触发后遍历按钮删除pink类
+                // for (let k = 0; k < buts.length; k++) {
+                //     buts[k].classList.remove('pink')
+                // }
+                // // 删除所有按钮pink类给自己添加
+
+                // 找到带有pink类的默认按钮移除类在进行添加
+                document.querySelector('.pink').classList.remove('pink')
+                this.classList.add('pink')
+            })
+        }
+    </script>
+</body>
+
+</html>
