@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        body {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            width: 1200px;
+            height: 523px;
+            background-color: #ffffff;
+            border: 1px solid #f0f0f0;
+        }
+
+        h3 {
+            background-color: #ececec;
+            height: 50px;
+        }
+
+        h3 span {
+            display: inline-block;
+            line-height: 50px;
+            font-size: 20px;
+            height: 50px;
+        }
+
+        .one {
+            margin: 20px auto;
+            font-family: '微软雅黑';
+            font-size: 14px;
+            width: 440px;
+            height: 400px;
+            /* display: flex; */
+            /* background-color: red; */
+        }
+
+        label {
+            display: inline-block;
+            text-align: right;
+            width: 96px;
+            height: 37px;
+
+        }
+
+        .one input {
+            width: 267px;
+            height: 27px;
+            margin-top: 20px;
+            padding: 6px 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h3><span style="float: left; margin-left: 10px;">注册新用户</span>
+            <span style="float: right;margin-right: 10px; font-size: 14px;">我有账号，去<a href="#">登入</a></span>
+        </h3>
+        <div class="one">
+            <label for="">用户名：</label><input type="text" placeholder="用户名">
+            <label for="">邮箱：</label><input type="text" placeholder="邮箱">
+            <label for="">设置密码：</label><input type="password" placeholder="设置登入密码">
+            <label for="">确认密码：</label><input type="password" placeholder="确认登入密码">
+            <input type="checkbox" class="checkbox">
+        </div>
+
+    </div>
+</body>
+
+</html>
