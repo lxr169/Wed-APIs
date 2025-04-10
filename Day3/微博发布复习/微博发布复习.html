@@ -177,7 +177,68 @@
       { uname: '黄忠', imgSrc: './images/9.5/21.jpg' },
       { uname: '百里玄策', imgSrc: './images/9.5/22.jpg' },
     ]
+    // 时间函数
+    function getTime() {
+      let week = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
+      let date = new Date()
+      let nian = date.getFullYear()
+      let yue = date.getMonth() + 1
+      let ri = date.getDate()
+      let qi = date.getDay()
+      let time = nian + '年' + yue + '月' + ri + '日 	 	' + week[qi]
+      function getTimer() {
+        let shi = date.getHours()
+        let fen = date.getMinutes()
+        let miao = date.getSeconds()
+        return shi + ':' + fen + ':' + miao
+      }
+      return time + '    ' + getTimer()
+    }
+    // 获取元素拿到文本域
+    let textarea = document.querySelector('textarea')
+    let useCount = document.querySelector('.useCount')
+    let btn = document.querySelector('#send')
+    // 随机函数
+    function getRandom(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min
+    }
+    // 添加input 事件输入时把文本域长度给到span以实现输入计数效果
+    textarea.addEventListener('input', function () {
+      useCount.innerHTML = textarea.value.length
+    })
+    // 添加发布按钮事件 检测有无输入内容
+    send.addEventListener('click', function () {
+      if (textarea.value.trim() === '') {
+        textarea.value = ''
+        useCount.innerHTML = 0
+        return alert('没有输入内容哦')
+      }
 
+      // 生成li标签
+
+      let li = document.createElement('li')
+      let ul = document.querySelector('#list')
+
+      // 生成随机数让假数据动起来
+      let random = getRandom(0, dataArr.length - 1)
+      li.innerHTML = `
+        <li>
+      <div class="info">
+      <img class="userpic" src=${dataArr[random].imgSrc} />
+      <span class="username">${dataArr[random].uname}</span>
+      <p class="send-time">发布于${getTime()}</p>
+      </div>
+      <div class="content">${textarea.value}</div>
+      <span class="the_del">X</span>
+      </li>`
+      let span = li.querySelector('.the_del')
+      span.addEventListener('click', function () {
+        ul.removeChild(li)
+      })
+      textarea.value = ''
+      useCount.innerHTML = 0
+      ul.appendChild(li, ul.children[0])
+    })
   </script>
 </body>
 
