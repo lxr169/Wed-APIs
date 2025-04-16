@@ -287,17 +287,24 @@
     let delAll = document.querySelector('.del-all')
     // 全选框
     let all = document.querySelector('#all')
-
+    // 总价
+    let totalPrices = document.querySelector('#totalPrice')
+    // 几件商品
+    let totalCount = document.querySelector('#totalCount')
     for (let i = 0; i < adds.length; i++) {
+      totals[i].innerText = prices[i].innerText
       // 加操作
       adds[i].addEventListener('click', function () {
         inputs[i].value++
         reduce[i].disabled = false
-        // totals[i].innerHTML = `${+prices * inputs[i].value}`
+        totals[i].innerHTML = `${parseInt(prices[i].innerText) * inputs[i].value}￥`
+        sums()
       })
-      // 减错操作
+      // 减操作
       reduce[i].addEventListener('click', function () {
         inputs[i].value--
+        totals[i].innerHTML = `${parseInt(prices[i].innerText) * inputs[i].value}￥`
+        sums()
         if (inputs[i].value == 1) {
           reduce[i].disabled = true
         }
@@ -305,16 +312,19 @@
       // 删除操作
       del[i].addEventListener('click', function () {
         carBodys.removeChild(tr[i])
+        sums()
       })
       // 清除购物车
       clears.addEventListener('click', function () {
         carBodys.removeChild(tr[i])
+        sums()
       })
       // 删除所选商品
       delAll.addEventListener('click', function () {
         if (s_cks[i].checked) {
           carBodys.removeChild(tr[i])
         }
+        sums()
       })
       // 全选
       // all.addEventListener('click', function () {
@@ -325,6 +335,7 @@
       //     all.innerHTML = '全选'
       //   }
       // })
+
     }
     all.addEventListener('click', function () {
       for (let i = 0; i < s_cks.length; i++) {
@@ -337,6 +348,7 @@
       } else {
         all.nextSibling.nodeValue = '全选'
       }
+      sums()
     })
     for (let i = 0; i < s_cks.length; i++) {
       s_cks[i].addEventListener('click', function () {
@@ -351,6 +363,21 @@
         all.nextSibling.nodeValue = '取消'
       })
     }
+    // 计算总价函数
+    function sums() {
+      let totals = document.querySelectorAll('.total')
+      let inputs = document.querySelectorAll('.count-c input')
+      let sum = 0
+      let num = 0
+      for (let i = 0; i < totals.length; i++) {
+        sum += parseInt(totals[i].innerText)
+        num += +inputs[i].value
+      }
+      totalPrices.innerText = sum + '￥'
+      totalCount.innerText = num
+
+    }
+    sums()
   </script>
 </body>
 
