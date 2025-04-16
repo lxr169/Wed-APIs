@@ -22,15 +22,7 @@
         </div>
         <div class="box-bd">
             <ul class="clearfix">
-                <li>
-                    <img src="./images/course01.png" alt="">
-                    <h4>
-                        Think PHP 5.0 博客系统实战项目演练
-                    </h4>
-                    <div class="info">
-                        <span>高级</span> • <span> 1125</span>人在学习
-                    </div>
-                </li>
+
             </ul>
         </div>
     </div>
@@ -83,6 +75,21 @@
             }
         ]
 
+        // 获取ul标签
+        let ul = document.querySelector('.clearfix')
+        for (let i = 0; i < data.length; i++) {
+            let li = document.createElement('li')
+            li.innerHTML = `
+                    <img src=${data[i].src} alt="">
+                    <h4>
+                        ${data[i].title}
+                    </h4>
+                    <div class="info">
+                        <span>高级</span> • <span>${data[i].num}</span>人在学习
+                    </div>
+            `
+            ul.appendChild(li)
+        }
     </script>
 </body>
 
