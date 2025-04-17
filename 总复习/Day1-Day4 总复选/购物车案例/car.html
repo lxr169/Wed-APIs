@@ -262,8 +262,107 @@
     </div>
   </div>
   <script>
+    // 获取元素
+    // 加
+    let add = document.querySelectorAll('.add')
+    // 减
+    let reduce = document.querySelectorAll('.reduce')
+    let input = document.querySelectorAll('.count-c input')
+    // 小计
+    let total = document.querySelectorAll('.total')
+    // 单价
+    let price = document.querySelectorAll('.price')
+    // 清空购物车
+    let clear = document.querySelector('.clear')
+    // 主体
+    let carBody = document.querySelector('#carBody')
+    // 小主体
+    let tr = document.querySelectorAll('#carBody tr')
+    // 删除
+    let del = document.querySelectorAll('.del')
+    // 删除所选商品
+    let delall = document.querySelector('.del-all')
+    // 删除复选框
+    let s_ck = document.querySelectorAll('.s_ck')
+    // 全选
+    let idall = document.querySelector('#all')
+    // 数据更新函数
+    prices()
+    // 加操作
+    for (let i = 0; i < add.length; i++) {
+      add[i].addEventListener('click', function () {
+        input[i].value++
+        reduce[i].disabled = false
+        total[i].innerHTML = `${parseInt(price[i].innerText) * input[i].value}￥`
+        prices()
+      })
 
-
+      // 减操作
+      reduce[i].addEventListener('click', function () {
+        input[i].value--
+        total[i].innerHTML = `${parseInt(price[i].innerText) * input[i].value}￥`
+        prices()
+        if (input[i].value === '1') {
+          reduce[i].disabled = true
+        }
+      })
+      // 清空购物车
+      clear.addEventListener('click', function () {
+        carBody.removeChild(tr[i])
+        prices()
+      })
+      // 单个删除操作
+      del[i].addEventListener('click', function () {
+        carBody.removeChild(tr[i])
+        prices()
+      })
+      // 删除所选商品
+      delall.addEventListener('click', function () {
+        if (s_ck[i].checked) {
+          carBody.removeChild(tr[i])
+        }
+        prices()
+      })
+      // 全选
+      idall.addEventListener('click', function () {
+        if (idall.checked) {
+          s_ck[i].checked = idall.checked
+          all.nextSibling.nodeValue = '取消'
+        } else {
+          s_ck[i].checked = idall.checked
+          all.nextSibling.nodeValue = '全选'
+        }
+      })
+      // 全选检测
+      s_ck[i].addEventListener('click', function () {
+        if (s_ck[i].checked === false) {
+          idall.checked = false
+          all.nextSibling.nodeValue = '全选'
+        }
+        if (s_ck[i].checked === true) {
+          idall.checked = true
+          all.nextSibling.nodeValue = '取消'
+        }
+      })
+    }
+    // 总价函数
+    function prices() {
+      // 总价
+      let totalPrice = document.querySelector('#totalPrice')
+      // 已选商品数量
+      let totalCount = document.querySelector('#totalCount')
+      let input = document.querySelectorAll('.count-c input')
+      // 循环次数条件每次更新删除检测以免出错
+      let total = document.querySelectorAll('.total')
+      let sun = 0
+      let sums = 0
+      for (let i = 0; i < total.length; i++) {
+        sums += parseInt(total[i].innerText)
+        sun += +input[i].value
+      }
+      totalPrice.innerHTML = `${sums}`
+      totalCount.innerHTML = `${sun}`
+    }
   </script>
 </body>
 
