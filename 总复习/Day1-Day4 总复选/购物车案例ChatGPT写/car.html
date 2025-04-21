@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
   <title>购物车全选功能</title>
-  <!-- 引入初始化 -->
   <style>
+    /* 初始化样式 */
     * {
       margin: 0;
       padding: 0;
@@ -42,18 +40,12 @@
     .clearfix {
       *zoom: 1;
     }
-  </style>
-  <!-- 引入购物车样式 -->
-  <style>
+
+    /* 表格样式 */
     table {
       width: 800px;
       margin: 0 auto;
       border-collapse: collapse;
-    }
-
-    th {
-      font: normal 14px/50px '宋体';
-      color: #666;
     }
 
     th,
@@ -61,6 +53,11 @@
       border: none;
       text-align: center;
       border-bottom: 1px dashed #ccc;
+    }
+
+    th {
+      font: normal 14px/50px '宋体';
+      color: #666;
     }
 
     input[type='checkbox'] {
@@ -73,26 +70,25 @@
       bottom: 10px;
     }
 
-    tbody .add,
-    tbody .reduce {
+    .add,
+    .reduce {
       float: left;
       width: 22px;
       height: 22px;
       border: 1px solid #ccc;
       text-align: center;
       background: none;
-      outline: none;
       cursor: pointer;
     }
 
-    tbody input[type='text'] {
+    .count-c input[type='text'] {
       width: 50px;
       float: left;
       height: 18px;
       text-align: center;
     }
 
-    tbody .count-c {
+    .count-c {
       width: 98px;
       margin: 0 auto;
     }
@@ -104,10 +100,6 @@
 
     tbody tr:hover {
       background: #eee;
-    }
-
-    tbody tr.active {
-      background: rgba(241, 209, 149, 0.945);
     }
 
     .controls {
@@ -166,12 +158,10 @@
         </tr>
       </thead>
       <tbody id="carBody">
+        <!-- 示例商品行，实际项目中可以由后台动态生成 -->
         <tr>
-          <td>
-            <input class="s_ck" type="checkbox" readonly />
-          </td>
-          <td>
-            <img src="./images/01.jpg" />
+          <td><input class="s_ck" type="checkbox" /></td>
+          <td><img src="./images/01.jpg" />
             <p>牛奶</p>
           </td>
           <td class="price">5￥</td>
@@ -183,184 +173,105 @@
             </div>
           </td>
           <td class="total">5￥</td>
-          <td>
-            <a href="javascript:" class="del">删除</a>
-          </td>
+          <td><a href="javascript:" class="del">删除</a></td>
         </tr>
-        <tr>
-          <td>
-            <input class="s_ck" type="checkbox" />
-          </td>
-          <td>
-            <img src="./images/01.jpg" />
-            <p>牛奶</p>
-          </td>
-          <td class="price">10￥</td>
-          <td>
-            <div class="count-c clearfix">
-              <button class="reduce" disabled>-</button>
-              <input type="text" value="1" />
-              <button class="add">+</button>
-            </div>
-          </td>
-          <td class="total">20￥</td>
-          <td>
-            <a href="javascript:" class="del">删除</a>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <input class="s_ck" type="checkbox" />
-          </td>
-          <td>
-            <img src="./images/01.jpg" />
-            <p>牛奶</p>
-          </td>
-          <td class="price">20￥</td>
-          <td>
-            <div class="count-c clearfix">
-              <button class="reduce" disabled>-</button>
-              <input type="text" value="1" />
-              <button class="add">+</button>
-            </div>
-          </td>
-          <td class="total">40￥</td>
-          <td>
-            <a href="javascript:" class="del">删除</a>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <input class="s_ck" type="checkbox" />
-          </td>
-          <td>
-            <img src="./images/01.jpg" />
-            <p>牛奶</p>
-          </td>
-          <td class="price">35￥</td>
-          <td>
-            <div class="count-c clearfix">
-              <button class="reduce" disabled>-</button>
-              <input type="text" value="1" />
-              <button class="add">+</button>
-            </div>
-          </td>
-          <td class="total">70￥</td>
-          <td>
-            <a href="javascript:" class="del">删除</a>
-          </td>
-        </tr>
+        <!-- 可复制更多商品行 -->
       </tbody>
     </table>
+
     <div class="controls clearfix">
       <a href="javascript:" class="del-all">删除所选商品</a>
       <a href="javascript:" class="clear">清理购物车</a>
       <a href="javascript:" class="pay">去结算</a>
-      <p>
-        已经选中<span id="totalCount">0</span>件商品;总价：<span id="totalPrice" class="total-price">0￥</span>
-      </p>
+      <p>已经选中 <span id="totalCount">0</span> 件商品；总价：<span id="totalPrice" class="total-price">0￥</span></p>
     </div>
   </div>
+
   <script>
-    // 获取必要的DOM元素
+    // 获取所有需要操作的元素
     const tbody = document.querySelector('#carBody');
     const checkAll = document.querySelector('#all');
-    const priceTotal = document.querySelector('#totalPrice');
-    const selectedTotal = document.querySelector('#totalCount');
+    const totalCount = document.querySelector('#totalCount');
+    const totalPrice = document.querySelector('#totalPrice');
     const delAllBtn = document.querySelector('.del-all');
     const clearBtn = document.querySelector('.clear');
 
-    // 用事件委托监听 tbody 内部所有点击事件
+    // 使用事件委托，监听 tbody 内部所有的点击事件
     tbody.addEventListener('click', function (e) {
-      const target = e.target; // 当前被点击的元素
+      const target = e.target;
+      const tr = target.closest('tr'); // 找到当前商品行
+      if (!tr) return;
 
-      const tr = target.closest('tr'); // 找到当前点击的按钮所在的商品行
-      if (!tr) return; // 如果没有商品行，退出函数
+      const input = tr.querySelector('input[type="text"]');
+      const reduceBtn = tr.querySelector('.reduce');
 
-      const priceElem = tr.querySelector('.price'); // 商品单价元素
-      const inputElem = tr.querySelector('input[type="text"]'); // 商品数量输入框
-      const reduceBtn = tr.querySelector('.reduce'); // 减少按钮
-      const subTotalElem = tr.querySelector('.total'); // 小计元素
-
-      // 如果点击的是增加按钮
+      // 点击 + 按钮
       if (target.classList.contains('add')) {
-        let count = parseInt(inputElem.value);
+        let count = parseInt(input.value);
         count++;
-        inputElem.value = count;
+        input.value = count;
 
-        // 数量大于1时启用减少按钮
-        if (count > 1) {
-          reduceBtn.disabled = false;
-        }
+        // 数量大于1时启用 -
+        if (count > 1) reduceBtn.disabled = false;
       }
 
-      // 如果点击的是减少按钮
+      // 点击 - 按钮
       if (target.classList.contains('reduce')) {
-        let count = parseInt(inputElem.value);
+        let count = parseInt(input.value);
         if (count > 1) {
           count--;
-          inputElem.value = count;
+          input.value = count;
         }
-        // 数量等于1时禁用减少按钮
-        if (count === 1) {
-          target.disabled = true;
-        }
+        // 数量为1时禁用 -
+        if (count <= 1) target.disabled = true;
       }
 
-      // 如果点击的是删除按钮
+      // 删除当前商品
       if (target.classList.contains('del')) {
         tr.remove();
       }
 
-      updateSubTotal(tr); // 更新当前行小计
-      updateTotal();      // 更新总价和总数
+      updateSubTotal(tr);
+      updateTotal();
     });
 
-    // 事件委托监听 tbody 内部输入框数量修改事件
+    // 监听数量输入框内容变化
     tbody.addEventListener('input', function (e) {
       const target = e.target;
       if (target.type === 'text') {
         const tr = target.closest('tr');
-        const reduceBtn = tr.querySelector('.reduce');
         let count = parseInt(target.value);
-
-        // 如果输入不是有效数字或小于1，默认设置为1
         if (isNaN(count) || count < 1) {
           count = 1;
           target.value = 1;
         }
-
-        // 数量为1禁用减少按钮，否则启用
-        reduceBtn.disabled = count <= 1;
-
+        // 控制 - 按钮是否可用
+        tr.querySelector('.reduce').disabled = count <= 1;
         updateSubTotal(tr);
         updateTotal();
       }
     });
 
-    // 监听 tbody 中 checkbox 的选中变化事件（用于单选）
+    // 监听商品复选框选中状态变化
     tbody.addEventListener('change', function (e) {
       const target = e.target;
       if (target.type === 'checkbox') {
         updateTotal();
-        updateCheckAll();
+        updateCheckAllStatus();
       }
     });
 
-    // 监听全选按钮
+    // 全选按钮
     checkAll.addEventListener('change', function () {
-      const allCheckboxes = tbody.querySelectorAll('.s_ck');
-      allCheckboxes.forEach(cb => cb.checked = this.checked);
+      const checkboxes = tbody.querySelectorAll('.s_ck');
+      checkboxes.forEach(cb => cb.checked = this.checked);
       updateTotal();
     });
 
-    // 删除所有选中商品
+    // 删除选中的商品
     delAllBtn.addEventListener('click', function () {
-      const checkedItems = tbody.querySelectorAll('.s_ck:checked');
-      checkedItems.forEach(cb => {
-        const tr = cb.closest('tr');
-        if (tr) tr.remove();
-      });
+      const checked = tbody.querySelectorAll('.s_ck:checked');
+      checked.forEach(cb => cb.closest('tr').remove());
       updateTotal();
     });
 
@@ -370,43 +281,39 @@
       updateTotal();
     });
 
-    // 更新商品小计
+    // 计算每一行的小计
     function updateSubTotal(tr) {
-      const price = parseFloat(tr.querySelector('.price').innerText); // 取出单价数字
-      const count = parseInt(tr.querySelector('input[type="text"]').value); // 获取当前数量
-      const subTotalElem = tr.querySelector('.total'); // 小计显示元素
-      subTotalElem.innerText = (price * count).toFixed(2) + '￥'; // 小计保留两位小数并加￥
+      const price = parseFloat(tr.querySelector('.price').innerText);
+      const count = parseInt(tr.querySelector('input[type="text"]').value);
+      const total = tr.querySelector('.total');
+      total.innerText = (price * count).toFixed(2) + '￥';
     }
 
-    // 计算并更新总价与总件数
+    // 更新总价和总件数
     function updateTotal() {
-      const trs = tbody.querySelectorAll('tr');
-      let totalCount = 0;
-      let totalPrice = 0;
+      const rows = tbody.querySelectorAll('tr');
+      let sum = 0, count = 0;
 
-      trs.forEach(tr => {
+      rows.forEach(tr => {
         const checkbox = tr.querySelector('.s_ck');
-        const count = parseInt(tr.querySelector('input[type="text"]').value);
-        const subTotal = parseFloat(tr.querySelector('.total').innerText);
-
         if (checkbox.checked) {
-          totalCount += count;
-          totalPrice += subTotal;
+          const qty = parseInt(tr.querySelector('input[type="text"]').value);
+          const sub = parseFloat(tr.querySelector('.total').innerText);
+          count += qty;
+          sum += sub;
         }
       });
 
-      selectedTotal.innerText = totalCount;
-      priceTotal.innerText = totalPrice.toFixed(2) + '￥';
+      totalCount.innerText = count;
+      totalPrice.innerText = sum.toFixed(2) + '￥';
     }
 
-    // 判断是否所有商品都被选中，更新全选框状态
-    function updateCheckAll() {
+    // 判断是否全部选中
+    function updateCheckAllStatus() {
       const all = tbody.querySelectorAll('.s_ck');
       const checked = tbody.querySelectorAll('.s_ck:checked');
-      checkAll.checked = all.length === checked.length;
+      checkAll.checked = all.length > 0 && all.length === checked.length;
     }
-
-
   </script>
 </body>
 
