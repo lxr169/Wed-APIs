@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        a {
+            font-size: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="https://www.baidu.com/">5秒后跳转百度</a>
+    <script>
+        let sum = 5
+        let a = document.querySelector('a')
+        let time = setInterval(function () {
+            sum--
+            a.innerHTML = `${sum}秒后跳转百度`
+            if (sum === 0) {
+                clearInterval(time)
+                location.href = 'https://www.baidu.com/'
+            }
+        }, 1000)
+    </script>
+</body>
+
+</html>
