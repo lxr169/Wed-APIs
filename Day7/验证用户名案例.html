@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .red {
+            color: red;
+        }
+
+        .blue {
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="text">
+    <span></span>
+    <script>
+        let input = document.querySelector('input')
+        let span = input.nextElementSibling
+        input.addEventListener('blur', function () {
+            // 正文表达式为[\u4e00-\u9fa5]
+            if (/^[\u4e00-\u9fa5]{2,8}$/.exec(input.value)) {
+                span.className = 'red'
+                span.innerHTML = `正确`
+            } else {
+                span.className = 'blue'
+                span.innerHTML = `输入不合法`
+            }
+        })
+    </script>
+</body>
+
+</html>

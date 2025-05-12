@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+</body>
+<script>
+    // localStorage.setItem('uname', 'Lynn')
+    // console.log(localStorage.getItem('uname'))
+    // localStorage.removeItem('uname')
+    let obj = {
+        name: 'Lynn',
+        age: 20,
+        sex: 'nan'
+    }
+    // 本地存储对象时要先使用JSON.stringify 转换为JSON格式
+    localStorage.setItem('obj', JSON.stringify(obj))
+    // 去出本地存储需要先使用JSON.parse转换为对象格式才能使用
+    console.log(JSON.parse(localStorage.getItem('obj')));
+
+
+</script>
+
+</html>
